@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class YetiCollider : MonoBehaviour
 {
@@ -13,6 +14,18 @@ public class YetiCollider : MonoBehaviour
     public AudioClip roar;
     private AudioSource audioSource;
 
+    public float aggressiveDistance = 6f;
+    private Vector2 direction;
+
+    // Behaviors
+    public bool followPlayer = false;
+    public bool moveLeft = false;
+    public bool moveUpLeft = false;
+    public bool moveUpRight = false;
+    public bool moveDownLeft = false;
+    public bool moveDownRight = false;
+    public bool blockPlayerPath = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -23,7 +36,59 @@ public class YetiCollider : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (skier.transform.position.y < this.transform.position.y + aggressiveDistance)
+        {
+            if (followPlayer)
+            {
+                direction = skier.transform.position - this.transform.position;
+            }
+            else if (moveLeft)
+            {
+                direction = new Vector2(-1, 0);
+            }
+            else if (moveUpLeft)
+            {
+                direction = new Vector2(-1, 1);
+            }
+            else if (moveUpRight)
+            {
+                direction = new Vector2(1, 1);
+            }
+            else if (moveDownLeft)
+            {
+                direction = new Vector2(-1, -1);
+            }
+            else if (moveDownRight)
+            {
+                direction = new Vector2(1, -1);
+            }
+            else
+            {
+                direction = new Vector2(1, 0);
+            }
+
+            if (blockPlayerPath)
+            {
+                if (skier.transform.position.y < this.transform.position.y + (aggressiveDistance / 3))
+                {
+                    speed = 0;
+                }
+            }
+
+            // Normalize direction for consistent speed
+            direction.Normalize();
+
+            // Move yeti using new direction
+            transform.Translate(direction * speed * Time.deltaTime);
+
+            // Animate walking yeti
+            animator.SetFloat("Speed", speed);
+        }
+
+        if (skier.transform.position.y < -65)
+        {
+            speed = 0;
+        }
     }
 
     void OnCollisionEnter2D(Collision2D collision)
@@ -42,11 +107,22 @@ public class YetiCollider : MonoBehaviour
             // Stop skier movement on collision
             playerControls.inputEnabled = false;
 
-            // Play roar sound effect if it is not already currently playing
+            // Play roar sound effect if not playing already
             if (audioSource.isPlaying == false)
             {
                 audioSource.PlayOneShot(roar);
             }
+
+            speed = 0;
+
+            // Invoke a method with a delay
+            Invoke("RestartScene", 5f);
         }
+    }
+
+    void RestartScene()
+    {
+        // Restart the game based on current scene
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }
