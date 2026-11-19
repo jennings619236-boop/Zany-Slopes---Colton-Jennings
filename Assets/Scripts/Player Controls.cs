@@ -16,11 +16,19 @@ public class PlayerControls : MonoBehaviour
     private Rigidbody2D rb;
     private Animator animator;
 
+    public bool hasStarted = false;
+
+    public AudioSource sfx;
+    public AudioClip bonk;
+    public AudioClip whoosh;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
+
+        sfx = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -37,6 +45,26 @@ public class PlayerControls : MonoBehaviour
         // Get value of horizontal input
         float xInput = 0;
         float yInput = 0;
+        
+        // If the player has not started moving
+        if (!hasStarted)
+        {
+            // If the player presses the down arrow or S key, the bool changes to true
+            // This prevents this loop of code from running during the next frame
+            // This also results in the player movement beginning
+            if (Keyboard.current.sKey.isPressed || Keyboard.current.downArrowKey.isPressed)
+            {
+                hasStarted = true;
+            }
+            // If the player does not push the down arrow or S key, the player remains still
+            // The "return" keyword here short-circuits all of the remaining code in the Update() function
+            // This results in no player movement this frame
+            else
+            {
+                return;
+            }
+        }
+        
         if (Keyboard.current != null)
         {
             if (Keyboard.current.rightArrowKey.isPressed || Keyboard.current.dKey.isPressed)
@@ -66,5 +94,15 @@ public class PlayerControls : MonoBehaviour
         animator.SetBool("Pushing", isPushing);
 
         rb.linearVelocity = new Vector2(xInput, yInput - downhillSpeed - currentPushSpeed);
+
+        if (!sfx.isPlaying && isPushing)
+        {
+            sfx.PlayOneShot(whoosh);
+        }
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        sfx.PlayOneShot(bonk);
     }
 }

@@ -9,6 +9,9 @@ public class TimerManager : MonoBehaviour
     public TMP_Text timerText;
     public TMP_Text slopeNumber;
 
+    public GameObject skier;
+    private PlayerControls playerControls;
+
     private float elapsedTime;  // Used to track time
     private bool timerRunning = true;  // Used to stop timer
     
@@ -18,11 +21,20 @@ public class TimerManager : MonoBehaviour
         int sceneIndex = SceneManager.GetActiveScene().buildIndex;
         string slope = "SLOPE " + sceneIndex.ToString();
         slopeNumber.text = slope;
+
+        playerControls = skier.GetComponent<PlayerControls>();
     }
 
     // Update is called once per frame
     void Update()
     {
+        // When the hasStarted bool is false, return is executed
+        // This kills any other code in the Update() function until the next frame
+        if (!playerControls.hasStarted)
+        {
+            return;
+        }
+        
         if (timerRunning)  // If timerRunning is true, then do the following
         {
             // Set elapsedTime to current delta time and increment/add to it every second
