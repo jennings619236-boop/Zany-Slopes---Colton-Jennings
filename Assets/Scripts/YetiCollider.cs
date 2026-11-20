@@ -18,6 +18,7 @@ public class YetiCollider : MonoBehaviour
     private Vector2 direction;
 
     public GameObject gameOverPanel;
+    public GameObject[] otherYetis;
 
     // Behaviors
     public bool followPlayer = false;
