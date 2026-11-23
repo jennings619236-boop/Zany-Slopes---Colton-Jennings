@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -41,6 +42,14 @@ public class YetiCollider : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // Other yetis stop moving if the player is caught
+        if (!playerControls.inputEnabled)
+        {
+            speed = 0;
+            animator.SetFloat("Speed", 0f);
+            return;
+        }
+        
         if (skier.transform.position.y < this.transform.position.y + aggressiveDistance)
         {
             if (followPlayer)

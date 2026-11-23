@@ -287,8 +287,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4286861056
+  m_fontColor: {r: 0, g: 0.30906117, b: 0.5188679, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -723,6 +723,7 @@ MonoBehaviour:
   roar: {fileID: 8300000, guid: c3f32ff1b7288914cad21e8a2cf6644b, type: 3}
   aggressiveDistance: 7
   gameOverPanel: {fileID: 699952627}
+  otherYetis: []
   followPlayer: 0
   moveLeft: 0
   moveUpLeft: 0
@@ -1468,6 +1469,7 @@ MonoBehaviour:
   roar: {fileID: 8300000, guid: c3f32ff1b7288914cad21e8a2cf6644b, type: 3}
   aggressiveDistance: 9
   gameOverPanel: {fileID: 699952627}
+  otherYetis: []
   followPlayer: 0
   moveLeft: 0
   moveUpLeft: 0
@@ -1739,6 +1741,7 @@ MonoBehaviour:
   roar: {fileID: 8300000, guid: c3f32ff1b7288914cad21e8a2cf6644b, type: 3}
   aggressiveDistance: 9
   gameOverPanel: {fileID: 699952627}
+  otherYetis: []
   followPlayer: 0
   moveLeft: 1
   moveUpLeft: 0
@@ -2402,6 +2405,7 @@ MonoBehaviour:
   roar: {fileID: 8300000, guid: c3f32ff1b7288914cad21e8a2cf6644b, type: 3}
   aggressiveDistance: 3
   gameOverPanel: {fileID: 699952627}
+  otherYetis: []
   followPlayer: 1
   moveLeft: 0
   moveUpLeft: 0
@@ -2688,6 +2692,7 @@ MonoBehaviour:
   roar: {fileID: 8300000, guid: c3f32ff1b7288914cad21e8a2cf6644b, type: 3}
   aggressiveDistance: 7
   gameOverPanel: {fileID: 699952627}
+  otherYetis: []
   followPlayer: 0
   moveLeft: 1
   moveUpLeft: 0
@@ -2857,8 +2862,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4286861056
+  m_fontColor: {r: 0, g: 0.30906117, b: 0.5188679, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -3126,6 +3131,7 @@ MonoBehaviour:
   roar: {fileID: 8300000, guid: c3f32ff1b7288914cad21e8a2cf6644b, type: 3}
   aggressiveDistance: 9
   gameOverPanel: {fileID: 699952627}
+  otherYetis: []
   followPlayer: 0
   moveLeft: 0
   moveUpLeft: 0
@@ -3396,6 +3402,7 @@ MonoBehaviour:
   roar: {fileID: 8300000, guid: c3f32ff1b7288914cad21e8a2cf6644b, type: 3}
   aggressiveDistance: 7
   gameOverPanel: {fileID: 699952627}
+  otherYetis: []
   followPlayer: 0
   moveLeft: 0
   moveUpLeft: 0
