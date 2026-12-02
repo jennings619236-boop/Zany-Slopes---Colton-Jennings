@@ -22,6 +22,11 @@ public class PlayerControls : MonoBehaviour
     public AudioClip bonk;
     public AudioClip whoosh;
 
+    public float jumpDuration = 0.5f;
+    public float jumpSpeed = 1f;
+    private float jumpTimer = 0f;
+    public bool isAirborne = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
@@ -93,7 +98,16 @@ public class PlayerControls : MonoBehaviour
 
         animator.SetBool("Pushing", isPushing);
 
-        rb.linearVelocity = new Vector2(xInput, yInput - downhillSpeed - currentPushSpeed);
+        if (isAirborne)
+        {
+            rb.linearVelocity = new Vector2((xInput * jumpSpeed), yInput - (downhillSpeed * jumpSpeed) - currentPushSpeed);
+        }
+        else
+        {
+            rb.linearVelocity = new Vector2(xInput, yInput - downhillSpeed - currentPushSpeed);
+        }
+
+        HandleJumpTimer();
 
         if (!sfx.isPlaying && isPushing)
         {
@@ -101,8 +115,40 @@ public class PlayerControls : MonoBehaviour
         }
     }
 
+    private void HandleJumpTimer()
+    {
+        if (!isAirborne)
+        {
+            return;
+        }
+
+        jumpTimer -= Time.deltaTime;
+        if (jumpTimer <= 0f)
+        {
+            isAirborne = false;
+            jumpTimer = 0f;
+        }
+
+    }
+
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        if (!isAirborne)
+        {
         sfx.PlayOneShot(bonk);
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Ramp"))
+        {
+            LaunchFromRamp();
+        }
+    }
+
+    private void LaunchFromRamp()
+    {
+
     }
 }
