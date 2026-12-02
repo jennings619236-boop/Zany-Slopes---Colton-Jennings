@@ -313,7 +313,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: SLOPE 3
+  m_text: 'SLOPE 3
+
+    <size=20> (Coming soon!)'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a48687607ea52fb459336d5db64f8b1a, type: 2}
   m_sharedMaterial: {fileID: 3097307384528145961, guid: a48687607ea52fb459336d5db64f8b1a, type: 2}
@@ -2885,19 +2887,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1042615763}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1740482701}
-        m_TargetAssemblyTypeName: LoadSceneByIndex, Assembly-CSharp
-        m_MethodName: LoadScene
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 3
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &1042615763
 MonoBehaviour:
   m_ObjectHideFlags: 0
