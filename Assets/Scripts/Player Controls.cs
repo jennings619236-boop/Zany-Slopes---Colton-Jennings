@@ -149,6 +149,17 @@ public class PlayerControls : MonoBehaviour
 
     private void LaunchFromRamp()
     {
+        if (isAirborne)
+        {
+            return;
+        }
 
+        isAirborne = true;
+        jumpTimer = jumpDuration;
+
+        if (!sfx.isPlaying)
+        {
+            sfx.PlayOneShot(whoosh);
+        }
     }
 }

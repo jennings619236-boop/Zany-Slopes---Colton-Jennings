@@ -109,6 +109,11 @@ public class YetiCollider : MonoBehaviour
     {
         if (collision.gameObject == skier)
         {
+            if (playerControls.isAirborne)
+            {
+                return;
+            }
+            
             // Detach camera from skier
             skierCamera.parent = null;
             
